@@ -1,0 +1,115 @@
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: #1a2130; background: #ffffff; }
+  a { color: inherit; text-decoration: none; }
+  * { box-sizing: border-box; }
+  .nav-link:hover { opacity: 0.75; }
+  .svc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11,22,39,0.08); }
+  input, textarea { font-family: inherit; }
+  @keyframes spark-glow {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(245,166,35,0)); transform: rotate(0deg); }
+    50% { filter: drop-shadow(0 0 9px rgba(245,166,35,0.85)); transform: rotate(-4deg); }
+  }
+  .bolt-animated { animation: spark-glow 2.2s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes cta-shimmer { 0% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(220%) skewX(-18deg); } }
+  .cta-shine { position: relative; overflow: hidden; }
+  .cta-shine::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 35%; height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+    animation: cta-shimmer 2.8s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(74,222,128,0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(74,222,128,0); }
+    100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+  }
+  .live-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#4ade80; animation: pulse-dot 1.8s ease-out infinite; }
+  @keyframes spark-float {
+    0% { opacity:0; transform: translateY(0) scale(0.6); }
+    15% { opacity:1; }
+    100% { opacity:0; transform: translateY(-160px) scale(1.3); }
+  }
+  .spark { position:absolute; width:4px; height:4px; border-radius:50%; box-shadow:0 0 10px 3px rgba(245,166,35,0.85); animation: spark-float 3.6s ease-in infinite; }
+  .job-card { transition: transform .25s ease, box-shadow .25s ease; }
+  .job-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(11,22,39,0.14); }
+  .job-photo { transition: transform .5s ease; }
+  .job-card:hover .job-photo { transform: scale(1.06); }
+  @keyframes job-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .job-photo img { animation: job-zoom 9s ease-in-out infinite alternate; }
+  @keyframes job-current { 0% { transform: translateX(-100%); } 35%, 100% { transform: translateX(250%); } }
+  .job-current { animation: job-current 6s ease-in-out infinite backwards; }
+  @keyframes job-rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: view()) {
+    .job-rise { animation: job-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+  .job-info { opacity: 0; transition: opacity .3s ease; }
+  .job-text { transform: translateY(24px); transition: transform .35s ease; }
+  .job-card:hover .job-info, .job-card:focus-visible .job-info { opacity: 1; }
+  .job-card:hover .job-text, .job-card:focus-visible .job-text { transform: none; }
+  .job-card:focus-visible { outline: 3px solid #0b1627; outline-offset: 3px; }
+  @media (hover: none) { .job-info { opacity: 1; } .job-text { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .job-rise, .job-photo img, .job-current { animation: none; }
+    .job-card, .job-photo, .job-card:hover, .job-card:hover .job-photo { transition: none; transform: none; }
+    .job-current { display: none; }
+    .job-info, .job-text { transition: none; transform: none; }
+  }
+  .town-chip { background: #f0f2f5; color: #1a2130; transition: background .2s ease, color .2s ease; }
+  .town-chip:hover, .town-chip:focus { background: #0b1627; color: #ffffff; }
+  .town-chip:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+  .town-pin { cursor: pointer; }
+  @keyframes town-flow { to { stroke-dashoffset: -28; } }
+  .town-route { stroke-dasharray: 4 10; opacity: .75; animation: town-flow 2s linear infinite; }
+  @keyframes town-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+  .town-pulse { transform-box: fill-box; transform-origin: center; animation: town-pulse 2s ease-out infinite; }
+  .town-route-on, .town-pin [class^="on-"] { opacity: 0; transition: opacity .25s ease; }
+  .town-route-on { stroke-width: 3.5; }
+  .town-info { opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+  #area:has([data-town="wallington"]:hover) .on-wallington, #area:not(:has([data-town]:hover)):has([data-town="wallington"]:focus) .on-wallington,
+  #area:has([data-town="clifton"]:hover) .on-clifton, #area:not(:has([data-town]:hover)):has([data-town="clifton"]:focus) .on-clifton,
+  #area:has([data-town="passaic"]:hover) .on-passaic, #area:not(:has([data-town]:hover)):has([data-town="passaic"]:focus) .on-passaic,
+  #area:has([data-town="paterson"]:hover) .on-paterson, #area:not(:has([data-town]:hover)):has([data-town="paterson"]:focus) .on-paterson,
+  #area:has([data-town="rutherford"]:hover) .on-rutherford, #area:not(:has([data-town]:hover)):has([data-town="rutherford"]:focus) .on-rutherford,
+  #area:has([data-town="garfield"]:hover) .on-garfield, #area:not(:has([data-town]:hover)):has([data-town="garfield"]:focus) .on-garfield { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .town-route, .town-pulse { animation: none; } .town-info { transition: none; } }
+  .m-show { display: none; }
+  @media (max-width: 900px) {
+    .m-services, .m-why { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  }
+  @media (max-width: 640px) {
+    html { -webkit-text-size-adjust: 100%; }
+    .m-hide { display: none; }
+    .m-show { display: inline; }
+    .m-top { padding: 8px 20px !important; font-size: 12px !important; gap: 4px 16px !important; text-align: center; }
+    .m-top svg { display: none; }
+    .m-head { padding: 12px 20px 4px !important; gap: 4px 12px !important; }
+    .m-head { flex-wrap: wrap; }
+    .m-head > a:first-child { font-size: 18px !important; min-height: 44px; }
+    .m-call { min-height: 44px; padding: 10px 16px !important; }
+    .m-nav { order: 3; width: 100%; justify-content: space-between; gap: 0 !important; }
+    .m-nav a { padding: 13px 0; }
+    .m-hero { min-height: 0 !important; padding: 56px 20px !important; }
+    .m-hero p { font-size: 17px !important; }
+    .m-cta { width: 100%; flex-direction: column; gap: 12px !important; }
+    .m-cta a { width: 100%; text-align: center; }
+    .m-checks { display: grid !important; grid-template-columns: auto auto; gap: 10px 20px !important; text-align: left; font-size: 13px !important; color: #cdd6e3 !important; }
+    .m-sec { padding: 48px 20px !important; }
+    .m-services { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+    .m-services .svc-card { display: grid; grid-template-columns: 44px minmax(0,1fr); column-gap: 16px; padding: 18px !important; }
+    .m-services .svc-card > div { grid-row: 1 / 3; margin: 0 !important; }
+    .m-services .svc-card p { font-size: 15px !important; }
+    .m-why { gap: 28px 16px !important; }
+    .m-why p { font-size: 14px !important; }
+    .m-area { gap: 28px !important; }
+    .town-chip { min-height: 44px; padding: 0 16px !important; }
+    .m-map { aspect-ratio: auto !important; height: calc(100vw + 76px); flex-basis: 100% !important; background: #0b1627 !important; }
+    .m-map > img, .m-map > svg { height: calc(100% - 116px) !important; object-position: left center; }
+    .m-hint { display: flex; align-items: center; justify-content: center; position: absolute; left: 0; right: 0; bottom: 0; height: 116px; padding: 0 20px; text-align: center; }
+    .m-credit { bottom: 124px !important; }
+    .m-map .town-info { top: auto !important; left: 0; right: 0 !important; bottom: 0; width: 100% !important; height: 116px; border-radius: 0 !important; box-shadow: none !important; padding: 16px 20px !important; }
+    .m-map .town-info p { font-size: 15px !important; }
+    .m-form { padding: 20px !important; }
+    .m-fields { grid-template-columns: minmax(0,1fr) !important; }
+    .m-form input, .m-form textarea { font-size: 16px !important; min-height: 48px; }
+    .m-form button { min-height: 50px; font-size: 16px !important; }
+    .m-foot { padding: 24px 20px calc(24px + env(safe-area-inset-bottom)) !important; }
+    .m-foot a { padding: 14px 0; }
+  }
