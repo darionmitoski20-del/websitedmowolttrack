@@ -46,13 +46,6 @@
   var b = document.createElement('b');
   b.textContent = 'Website demo for ' + name;
   bar.appendChild(b);
-  bar.appendChild(document.createTextNode(' — sample design, not your live site. Comes with VoltTrack for crew hours & job sites: '));
-  var app = document.createElement('a');
-  app.href = 'https://darionmitoski20-del.github.io/volttrack/?company=' + encodeURIComponent(name);
-  app.target = '_blank';
-  app.rel = 'noopener';
-  app.textContent = 'try the app as ' + name + ' →';
-  app.style.cssText = 'color:#0b1627;text-decoration:underline;font-weight:800';
-  bar.appendChild(app);
+  bar.appendChild(document.createTextNode(' — sample design, not your live site. Comes with VoltTrack for crew hours & job sites.'));
   document.body.insertBefore(bar, document.body.firstChild);
 })();
