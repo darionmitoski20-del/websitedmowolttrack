@@ -17,7 +17,7 @@
   <div class="m-top" style="background: #0b1627; color: #cdd6e3; font-size: 13px; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; align-items: center;">
     <span style="display:flex; align-items:center; gap:6px;">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 13.6l-4.9 3.6 1.9-5.8L4.1 7.8h6.1z"/></svg>
-      Licensed &amp; insured electrical contractor — NJ Lic. #[YOUR LICENSE NUMBER]
+      Licensed &amp; insured electrical contractor in New Jersey
     </span>
     <span style="display:flex; align-items:center; gap:7px;"><span class="live-dot"></span>24/7 emergency service</span>
   </div>
@@ -61,7 +61,7 @@
       <div class="m-checks" style="display:flex; gap:28px; flex-wrap:wrap; justify-content:center; margin-top:18px; font-size:14px; color:#9fb0c6;">
         <span>✓ Licensed &amp; insured</span>
         <span>✓ Bonded in NJ</span>
-        <span>✓ Founded in [YEAR]</span>
+        <span>✓ Free estimates</span>
         <span>✓ Upfront, written quotes</span>
       </div>
     </div>
@@ -270,7 +270,7 @@
         <button type="button" class="town-chip" data-town="paterson" style="border:none; font:inherit; cursor:pointer; padding:7px 14px; border-radius:999px;">Paterson</button>
         <button type="button" class="town-chip" data-town="rutherford" style="border:none; font:inherit; cursor:pointer; padding:7px 14px; border-radius:999px;">Rutherford</button>
         <button type="button" class="town-chip" data-town="garfield" style="border:none; font:inherit; cursor:pointer; padding:7px 14px; border-radius:999px;">Garfield</button>
-        <span style="background:#f0f2f5; padding:7px 14px; border-radius:999px;">[+ your towns]</span>
+        <span style="background:#f0f2f5; padding:7px 14px; border-radius:999px;">+ nearby towns</span>
       </div>
     </div>
     <div class="m-map" style="position:relative; flex:1 1 360px; min-width:0; aspect-ratio: 4 / 3; background:#eef0f3; border-radius:16px; overflow:hidden;">
@@ -349,21 +349,23 @@
           <div class="m-fields" style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; margin-bottom:14px;">
             <div>
               <label style="display:block; font-size:13px; font-weight:600; color:#1a2130; margin-bottom:6px;">Name</label>
-              <input type="text" placeholder="Jane Smith" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130;">
+              <input type="text" id="cb-name" aria-label="Name" autocomplete="name" placeholder="Jane Smith" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130;">
             </div>
             <div>
               <label style="display:block; font-size:13px; font-weight:600; color:#1a2130; margin-bottom:6px;">Phone</label>
-              <input type="tel" placeholder="(201) 555-0100" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130;">
+              <input type="tel" id="cb-phone" aria-label="Phone" autocomplete="tel" placeholder="(201) 555-0100" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130;">
             </div>
           </div>
           <div style="margin-bottom:14px;">
             <label style="display:block; font-size:13px; font-weight:600; color:#1a2130; margin-bottom:6px;">Best time to call</label>
-            <input type="text" placeholder="Weekday mornings" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130;">
+            <input type="text" id="cb-time" aria-label="Best time to call" placeholder="Weekday mornings" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130;">
           </div>
           <div style="margin-bottom:18px;">
             <label style="display:block; font-size:13px; font-weight:600; color:#1a2130; margin-bottom:6px;">What do you need done?</label>
-            <textarea rows="3" placeholder="e.g. outlet in the kitchen stopped working" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130; resize:vertical;"></textarea>
+            <textarea rows="3" id="cb-need" aria-label="What do you need done?" placeholder="e.g. outlet in the kitchen stopped working" style="width:100%; padding:10px 12px; border:1px solid #dde1e7; border-radius:8px; font-size:14px; color:#1a2130; resize:vertical;"></textarea>
           </div>
+          <input type="text" id="cb-company2" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <p id="cb-error" role="alert" style="margin:0 0 12px; color:#b42318; font-size:14px; font-weight:600;" hidden></p>
           <button type="button" class="cta-shine" id="callback-submit" style="width:100%; background:#F5A623; color:#0b1627; font-weight:700; font-size:15px; padding:13px; border:none; border-radius:10px; cursor:pointer;">Request a callback</button>
         </div>
       </div>
@@ -373,7 +375,7 @@
 
   <!-- Footer -->
   <footer class="m-foot" style="padding:32px 24px; border-top:1px solid #eef0f3; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; font-size:13px; color:#5a6475;">
-    <span>© [YEAR] Jersey Spark Electric. NJ Electrical Contractor Lic. #[YOUR LICENSE NUMBER].</span>
+    <span>© 2026 Jersey Spark Electric. <span id="sample-note" style="opacity:.75;">Sample website, not a real company.</span></span>
     <span style="display:flex; gap:18px;">
       <a href="tel:9735550142" style="color:#1a2130; font-weight:600;">(973) 555-0142</a>
       <a href="#booking" style="color:#1a2130; font-weight:600;">Contact</a>
@@ -381,7 +383,7 @@
   </footer>
 
 </div>
-<script src="script.js"></script>
-<script src="personalize.js"></script>
+<script src="script.js?v=2"></script>
+<script src="personalize.js?v=2"></script>
 </body>
 </html>

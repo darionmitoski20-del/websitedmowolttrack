@@ -12,11 +12,8 @@
 
   var swaps = [
     [/Jersey Spark Electric/g, name],
-    [/NJ Lic\. #\[YOUR LICENSE NUMBER\]/g, 'NJ licensed'],
-    [/ NJ Electrical Contractor Lic\. #\[YOUR LICENSE NUMBER\]\./g, ''],
-    [/© \[YEAR\]/g, '© ' + year],
-    [/Founded in \[YEAR\]/g, 'Serving North Jersey'],
-    [/\[\+ your towns\]/g, '+ nearby towns']
+    [/Sample website, not a real company\./g, 'Website demo.'],
+    [/© 2026/g, '© ' + year]
   ];
   if (phone) swaps.push([/\(973\) 555-0142/g, phone]);
   if (city) {

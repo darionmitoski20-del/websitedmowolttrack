@@ -6,8 +6,9 @@ Open `index.html` in a browser to view it.
 
 ## Before going live
 
-- Replace the placeholders: `[YOUR LICENSE NUMBER]`, `[YEAR]`, `[+ your towns]` and the phone number (973) 555-0142.
-- Connect the callback form. Right now it only shows a thank-you message and sends nothing.
+- Add the client's real NJ license number (required on a real electrician's site), towns and phone number. (973) 555-0142 is a made-up number.
+- Remove "Sample website, not a real company." from the footer.
+- Point the callback form to the client's own email. In the demo it emails contact@volttracking.app through the Supabase function `callback` (code in volttrack-demo/supabase/functions/callback).
 - Replace the stock photos under "Recent work" with real jobs.
 - Remove the `noindex` tag in `index.html` so Google can find the site.
 
