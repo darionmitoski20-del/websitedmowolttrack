@@ -43,6 +43,6 @@
   var b = document.createElement('b');
   b.textContent = 'Website demo for ' + name;
   bar.appendChild(b);
-  bar.appendChild(document.createTextNode(' — sample design, not your live site. Comes with VoltTrack for crew hours & job sites.'));
+  bar.appendChild(document.createTextNode(' — sample design, not your live site. Comes with VoltTracking for crew hours & job sites.'));
   document.body.insertBefore(bar, document.body.firstChild);
 })();
